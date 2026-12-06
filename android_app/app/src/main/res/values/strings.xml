@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CameraMask 面部遮蔽</string>
+    <string name="status_idle">就绪：选择"导入视频并导出"或"摄像头实时打码"</string>
+    <string name="btn_import">导入视频并导出</string>
+    <string name="btn_camera">摄像头实时打码</string>
+    <string name="btn_record">开始录像</string>
+    <string name="btn_record_stop">停止录像</string>
+    <string name="btn_switch_cam">切换前后摄</string>
+    <string name="btn_mask_on">遮蔽：开</string>
+    <string name="btn_mask_off">遮蔽：关</string>
+    <string name="btn_simple">简单调节</string>
+    <string name="btn_expert">专业参数</string>
+    <string name="btn_reset">重置</string>
+    <string name="btn_import_params">导入参数</string>
+    <string name="btn_export_params">导出参数</string>
+    <string name="label_preset">预设</string>
+    <string name="label_tint_color">遮蔽颜色</string>
+    <string name="label_hud">示意 HUD（不绘制）</string>
+    <string name="msg_no_camera_permission">需要摄像头权限</string>
+    <string name="msg_no_frame">还没有可用画面</string>
+</resources>

@@ -1,0 +1,43 @@
+# ---- 构建产物 ----
+build/
+out/
+obj/
+bin/
+.gradle/
+.kotlin/
+.cxx/
+cmake-build-*/
+__pycache__/
+*.pyc
+*.pyo
+*.o
+*.obj
+*.pdb
+*.ilk
+
+# ---- IDE / 编辑器 ----
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# ---- 系统杂项 ----
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# ---- 本仓库不纳入版本管理的内容 ----
+# 交付安装包：通过 GitHub Release 分发，不进 git
+dist/
+# 早期对游戏资产的逆向分析资料：含第三方版权内容，不随仓库发布
+analysis/
+.screenshots/
+# 游戏工具遗留日志
+REDmodLog.txt
+.log
+# Android 签名密钥：本地放 android_app/keystore/ 即可启用正式签名
+*.jks
+*.keystore
+local.properties

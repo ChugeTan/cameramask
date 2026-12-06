@@ -1,0 +1,806 @@
+{
+  "specVersion": "v1",
+  "defaultPreset": "透明（默认）",
+  "presets": {
+    "透明（默认）": {
+      "tint_color": "#C9973A",
+      "tint_strength": 0.0,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "哑光琥珀": {
+      "tint_color": "#C9973A",
+      "tint_strength": 0.85,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "亮黄（v1 着色）": {
+      "tint_color": "#FFC247",
+      "tint_strength": 0.85,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "暖棕（录像采样）": {
+      "tint_color": "#906D4C",
+      "tint_strength": 0.85,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "提取橙 #FF6F31": {
+      "tint_color": "#FF6F31",
+      "tint_strength": 0.85,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "弱化": {
+      "tint_color": "#C9973A",
+      "tint_strength": 0.0,
+      "e0_enabled": true,
+      "e0_max_particles": 10,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 90,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.1,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "强化": {
+      "tint_color": "#C9973A",
+      "tint_strength": 0.0,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 2.0,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.32,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.0,
+      "chroma": 0.0,
+      "noise": 0.0,
+      "vignette": 0.0,
+      "tear": 0.0,
+      "hud": false
+    },
+    "监控画面": {
+      "tint_color": "#C9973A",
+      "tint_strength": 0.0,
+      "e0_enabled": true,
+      "e0_max_particles": 20,
+      "e0_emitter_duration": 1.0,
+      "e0_birth_curve": [
+        [
+          0.0,
+          78.8702393
+        ],
+        [
+          0.063228,
+          93.9698944
+        ],
+        [
+          0.182969,
+          34.9725494
+        ],
+        [
+          0.279478,
+          70.7804565
+        ],
+        [
+          0.477637,
+          64.7716522
+        ],
+        [
+          0.673765,
+          13.6929426
+        ],
+        [
+          0.789577,
+          81.7050323
+        ],
+        [
+          0.914637,
+          54.8233757
+        ]
+      ],
+      "e0_life_min": 0.15,
+      "e0_life_max": 0.3,
+      "e0_size_min": 0.01,
+      "e0_size_max": 0.12,
+      "e0_size_scale": 0.3,
+      "e0_box_x": 0.18,
+      "e0_box_y": 0.2,
+      "e0_box_z": 0.18,
+      "e0_subuv": 13,
+      "e0_frame_max": 15,
+      "e0_max_alpha": 1.5,
+      "e0_no_alpha_on_texture": 0.609272,
+      "e0_alpha_exponent": 5.0,
+      "e1_enabled": true,
+      "e1_max_particles": 210,
+      "e1_birth_rate": 150.0,
+      "e1_emitter_duration": 1.0,
+      "e1_life_min": 1.0,
+      "e1_life_max": 1.5,
+      "e1_size_min_x": 0.01,
+      "e1_size_max_x": 0.1,
+      "e1_size_min_y": 0.01,
+      "e1_size_max_y": 0.3,
+      "e1_size_scale": 0.5,
+      "e1_box_x": 0.16,
+      "e1_box_y": 0.18,
+      "e1_box_z": 0.18,
+      "e1_alpha_curve": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.039982,
+          1.0
+        ],
+        [
+          1.0,
+          0.0
+        ]
+      ],
+      "distortion_multiplier": 0.2,
+      "distortion_size": 4.0,
+      "sampled_distort_size_x": 0.1,
+      "sampled_distort_size_y": 0.1,
+      "lines_size": 500.0,
+      "lines_distortion": 0.0,
+      "use_reveal_mask": 1.0,
+      "block_px": 0,
+      "head_offset_x": 0.0,
+      "head_offset_y": 0.02,
+      "head_offset_z": 0.0,
+      "face_width_m": 0.15,
+      "scanline": 0.55,
+      "chroma": 2.5,
+      "noise": 0.1,
+      "vignette": 0.45,
+      "tear": 0.2,
+      "hud": true
+    }
+  }
+}

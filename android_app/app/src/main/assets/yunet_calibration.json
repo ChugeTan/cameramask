@@ -1,0 +1,17 @@
+{
+  "width_from_bbox": 0.9424468218928195,
+  "width_from_iod": 0.0,
+  "center_x_offset": -0.008798703795634744,
+  "center_y_offset": 0.056739577953755074,
+  "height_from_bbox": 0.87739658972132,
+  "yaw_sign": 1.0,
+  "yaw_gain": 1.795790489843529,
+  "pitch_sign": 1.0,
+  "pitch_gain": 0.3051315039391316,
+  "roll_sign": -1.0,
+  "roll_gain": 1.54307153029096,
+  "pitch_ratio_neutral": 0.7248847034446643,
+  "yaw_iod_scale": 1.0,
+  "_samples": 163,
+  "_images": 599
+}
