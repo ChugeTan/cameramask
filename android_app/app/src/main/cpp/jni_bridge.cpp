@@ -144,6 +144,12 @@ JNIEXPORT jboolean JNICALL Java_com_cameramask_app_Native_maskEnabled(JNIEnv*, j
   return st.pipeline && st.pipeline->maskEnabled() ? JNI_TRUE : JNI_FALSE;
 }
 
+JNIEXPORT void JNICALL Java_com_cameramask_app_Native_setTracking(JNIEnv*, jclass, jboolean on) {
+  State& st = state();
+  std::lock_guard<std::mutex> lock(st.mu);
+  if (st.pipeline) st.pipeline->setTracking(on == JNI_TRUE);
+}
+
 JNIEXPORT void JNICALL Java_com_cameramask_app_Native_setSimple(JNIEnv*, jclass, jfloat strength,
                                                                jfloat coverage, jfloat block,
                                                                jfloat density, jfloat cctv) {

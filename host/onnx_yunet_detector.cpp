@@ -238,62 +238,66 @@ bool YunetDetector::detect(const uint8_t* bgr, int width, int height, int stride
     for (int i = 0; i < 10; ++i) raw.kps[i] = c.kps[i];
     raw.score = c.score;
     last_raw_.push_back(raw);
-
-    // 5 点：0 右眼、1 左眼、2 鼻尖、3 右嘴角、4 左嘴角（图像坐标）。
-    const float ex0 = c.kps[0];
-    const float ey0 = c.kps[1];
-    const float ex1 = c.kps[2];
-    const float ey1 = c.kps[3];
-    const float nx = c.kps[4];
-    const float ny = c.kps[5];
-    const float mx0 = c.kps[6];
-    const float my0 = c.kps[7];
-    const float mx1 = c.kps[8];
-    const float my1 = c.kps[9];
-    // 按图像 x 排序确定左右眼，避免依赖模型对"右/左"的命名约定。
-    float lx = ex0;
-    float ly = ey0;
-    float rx = ex1;
-    float ry = ey1;
-    if (ex1 < ex0) {
-      lx = ex1;
-      ly = ey1;
-      rx = ex0;
-      ry = ey0;
-    }
-    const float iod = std::max(1e-3f, std::hypot(rx - lx, ry - ly));
-    const float eye_mid_x = (lx + rx) * 0.5f;
-    const float eye_mid_y = (ly + ry) * 0.5f;
-    const float mouth_mid_y = (my0 + my1) * 0.5f;
-
-    const float bbox_cx = c.x + c.w * 0.5f;
-    const float bbox_cy = c.y + c.h * 0.5f;
-
-    camera_mask::FaceDetection d;
-    d.found = true;
-    d.score = c.score;
-    d.width_px = calibration_.width_from_bbox * c.w + calibration_.width_from_iod * iod;
-    d.height_px = calibration_.height_from_bbox * c.h;
-    d.cx = bbox_cx + calibration_.center_x_offset * c.w;
-    d.cy = bbox_cy + calibration_.center_y_offset * c.h;
-
-    // 姿态（5 点几何估计，符号与增益由标定校正到 MediaPipe 口径）：
-    //   roll  = 眼线倾角
-    //   yaw   = atan2(鼻尖相对两眼中点的水平偏移 / yaw_iod_scale, 眼距)
-    //   pitch = (鼻-眼距)/(嘴-鼻距) - pitch_ratio_neutral（线性，便于标定拟合）
-    const float roll = std::atan2(ry - ly, rx - lx);
-    const float yaw = std::atan2((nx - eye_mid_x) / std::max(1e-3f, calibration_.yaw_iod_scale),
-                                 iod);
-    const float d1 = std::max(1e-3f, ny - eye_mid_y);
-    const float d2 = std::max(1e-3f, mouth_mid_y - ny);
-    const float pitch = d1 / d2 - calibration_.pitch_ratio_neutral;
-
-    d.roll = calibration_.roll_sign * calibration_.roll_gain * roll;
-    d.yaw = calibration_.yaw_sign * calibration_.yaw_gain * yaw;
-    d.pitch = calibration_.pitch_sign * calibration_.pitch_gain * pitch;
-    out.push_back(d);
+    out.push_back(faceDetectionFromRaw(raw, calibration_));
   }
   return true;
+}
+
+camera_mask::FaceDetection faceDetectionFromRaw(const YunetDetector::RawFace& c,
+                                                const DetectorCalibration& calibration) {
+  // 5 点：0 右眼、1 左眼、2 鼻尖、3 右嘴角、4 左嘴角（图像坐标）。
+  const float ex0 = c.kps[0];
+  const float ey0 = c.kps[1];
+  const float ex1 = c.kps[2];
+  const float ey1 = c.kps[3];
+  const float nx = c.kps[4];
+  const float ny = c.kps[5];
+  const float mx0 = c.kps[6];
+  const float my0 = c.kps[7];
+  const float mx1 = c.kps[8];
+  const float my1 = c.kps[9];
+  // 按图像 x 排序确定左右眼，避免依赖模型对"右/左"的命名约定。
+  float lx = ex0;
+  float ly = ey0;
+  float rx = ex1;
+  float ry = ey1;
+  if (ex1 < ex0) {
+    lx = ex1;
+    ly = ey1;
+    rx = ex0;
+    ry = ey0;
+  }
+  const float iod = std::max(1e-3f, std::hypot(rx - lx, ry - ly));
+  const float eye_mid_x = (lx + rx) * 0.5f;
+  const float eye_mid_y = (ly + ry) * 0.5f;
+  const float mouth_mid_y = (my0 + my1) * 0.5f;
+
+  const float bbox_cx = c.x + c.w * 0.5f;
+  const float bbox_cy = c.y + c.h * 0.5f;
+
+  camera_mask::FaceDetection d;
+  d.found = true;
+  d.score = c.score;
+  d.width_px = calibration.width_from_bbox * c.w + calibration.width_from_iod * iod;
+  d.height_px = calibration.height_from_bbox * c.h;
+  d.cx = bbox_cx + calibration.center_x_offset * c.w;
+  d.cy = bbox_cy + calibration.center_y_offset * c.h;
+
+  // 姿态（5 点几何估计，符号与增益由标定校正到 MediaPipe 口径）：
+  //   roll  = 眼线倾角
+  //   yaw   = atan2(鼻尖相对两眼中点的水平偏移 / yaw_iod_scale, 眼距)
+  //   pitch = (鼻-眼距)/(嘴-鼻距) - pitch_ratio_neutral（线性，便于标定拟合）
+  const float roll = std::atan2(ry - ly, rx - lx);
+  const float yaw =
+      std::atan2((nx - eye_mid_x) / std::max(1e-3f, calibration.yaw_iod_scale), iod);
+  const float d1 = std::max(1e-3f, ny - eye_mid_y);
+  const float d2 = std::max(1e-3f, mouth_mid_y - ny);
+  const float pitch = d1 / d2 - calibration.pitch_ratio_neutral;
+
+  d.roll = calibration.roll_sign * calibration.roll_gain * roll;
+  d.yaw = calibration.yaw_sign * calibration.yaw_gain * yaw;
+  d.pitch = calibration.pitch_sign * calibration.pitch_gain * pitch;
+  return d;
 }
 
 }  // namespace camera_mask_host

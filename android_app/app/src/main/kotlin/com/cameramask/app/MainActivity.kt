@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.opengl.GLSurfaceView
+import android.os.Build
 import android.os.Bundle
 import android.os.Environment
 import android.os.Handler
@@ -63,6 +64,20 @@ class MainActivity : AppCompatActivity() {
     private val requestCamera =
         registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             if (granted) startCamera() else toast(getString(R.string.msg_no_camera_permission))
+        }
+
+    private var pendingExportUri: Uri? = null
+
+    // Android 9 及以下写入相册（DCIM）需要存储权限；Android 10 起经 MediaStore 写入无需权限。
+    private val requestStorage =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val uri = pendingExportUri
+            pendingExportUri = null
+            if (granted) {
+                if (uri != null) startExport(uri)
+            } else {
+                toast(getString(R.string.msg_no_storage_permission))
+            }
         }
 
     private val statusTick = object : Runnable {
@@ -221,6 +236,14 @@ class MainActivity : AppCompatActivity() {
     // ---------------- 模式①：导入视频并导出 ----------------
 
     private fun startExport(uri: Uri) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.WRITE_EXTERNAL_STORAGE) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            pendingExportUri = uri
+            requestStorage.launch(Manifest.permission.WRITE_EXTERNAL_STORAGE)
+            return
+        }
         stopRecording()
         stopCamera()
         val dir = getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: filesDir

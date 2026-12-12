@@ -18,5 +18,6 @@
     <string name="label_tint_color">遮蔽颜色</string>
     <string name="label_hud">示意 HUD（不绘制）</string>
     <string name="msg_no_camera_permission">需要摄像头权限</string>
+    <string name="msg_no_storage_permission">需要存储权限才能导出到相册</string>
     <string name="msg_no_frame">还没有可用画面</string>
 </resources>

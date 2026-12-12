@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- 只申请摄像头权限；不申请麦克风，不申请存储权限（导入用 SAF，导出写到应用专属目录）。 -->
+    <!-- 只申请摄像头权限；不申请麦克风。导入用 SAF；导出写入相册 DCIM（Android 10 起经 MediaStore 写入无需存储权限，Android 9 及以下需要）。 -->
     <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
 
     <application

@@ -36,6 +36,7 @@ set(HOST_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../host)
 add_library(camera_mask_win STATIC
   src/wic_image.cpp
   ${HOST_DIR}/face_detector.cpp
+  ${HOST_DIR}/face_tracker.cpp
   ${HOST_DIR}/onnx_yunet_detector.cpp
   ${HOST_DIR}/noise_io.cpp
   ${HOST_DIR}/param_access.cpp

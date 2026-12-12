@@ -75,4 +75,9 @@ class YunetDetector : public FaceDetector {
   std::vector<uint8_t> model_bytes_;
 };
 
+// 原始 YuNet 输出（包围盒 + 5 点 + 分数）-> 核心 FaceDetection（按标定换算脸宽/脸高/姿态）。
+// 检测器与帧间跟踪共用同一份换算，保证跟踪帧与检测帧口径一致。
+camera_mask::FaceDetection faceDetectionFromRaw(const YunetDetector::RawFace& raw,
+                                                const DetectorCalibration& calibration);
+
 }  // namespace camera_mask_host

@@ -37,6 +37,10 @@ object Native {
     @JvmStatic
     external fun maskEnabled(): Boolean
 
+    /** 视频导出：开启后改为关键帧检测 + 帧间跟踪；关闭时每帧检测。 */
+    @JvmStatic
+    external fun setTracking(on: Boolean)
+
     // ---- 参数（一级倍率 + 二级基准值）----
     @JvmStatic
     external fun setSimple(strength: Float, coverage: Float, block: Float, density: Float, cctv: Float)

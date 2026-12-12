@@ -1,11 +1,17 @@
 package com.cameramask.app
 
+import android.content.ContentValues
 import android.content.Context
 import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
+import android.media.MediaScannerConnection
 import android.net.Uri
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 import java.io.File
+import java.io.IOException
 import java.nio.ByteBuffer
 import kotlin.concurrent.thread
 
@@ -14,6 +20,8 @@ import kotlin.concurrent.thread
  *
  * 解码用 MediaCodec（输出 YUV_420_888），处理与合成在原生层完成，
  * 编码用 VideoEncoder（H.264 + MP4）。不按实时速度，播到结尾自动完成。
+ * 检测用关键帧检测 + 帧间光流跟踪（Native.setTracking），不逐帧跑全分辨率检测。
+ * 导出结果写入系统相册目录 DCIM，手机自带相册可直接查看。
  */
 class VideoExporter(
     private val context: Context,
@@ -29,6 +37,7 @@ class VideoExporter(
 
     fun export(uri: Uri, outFile: File) {
         cancel = false
+        Native.setTracking(true)
         worker = thread { run(uri, outFile) }
     }
 
@@ -178,7 +187,9 @@ class VideoExporter(
                 outFile.delete()
                 onError("已取消导出")
             } else {
-                onDone("${outFile.absolutePath}（$frames 帧）")
+                val dest = publishToGallery(outFile)
+                outFile.delete()
+                onDone("$dest（$frames 帧）")
             }
         } catch (t: Throwable) {
             onError("导出失败：${t.message}")
@@ -187,7 +198,39 @@ class VideoExporter(
             try { decoder?.release() } catch (_: Throwable) {}
             try { extractor?.release() } catch (_: Throwable) {}
             encoder?.finish()
+            Native.setTracking(false)
         }
+    }
+
+    /** 把导出结果发布到系统相册目录 DCIM，返回相册中的最终路径。 */
+    private fun publishToGallery(src: File): String {
+        val dest = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM), src.name)
+        val resolver = context.contentResolver
+        val values = ContentValues().apply {
+            put(MediaStore.Video.Media.DISPLAY_NAME, src.name)
+            put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                put(MediaStore.Video.Media.RELATIVE_PATH, Environment.DIRECTORY_DCIM)
+                put(MediaStore.Video.Media.IS_PENDING, 1)
+            } else {
+                put(MediaStore.Video.Media.DATA, dest.absolutePath)
+            }
+        }
+        val uri = resolver.insert(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, values)
+            ?: throw IOException("无法在相册中创建文件")
+        try {
+            val out = resolver.openOutputStream(uri) ?: throw IOException("无法写入相册文件")
+            out.use { src.inputStream().use { input -> input.copyTo(it) } }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                resolver.update(uri, ContentValues().apply { put(MediaStore.Video.Media.IS_PENDING, 0) }, null, null)
+            } else {
+                MediaScannerConnection.scanFile(context, arrayOf(dest.absolutePath), arrayOf("video/mp4"), null)
+            }
+        } catch (t: Throwable) {
+            resolver.delete(uri, null, null)
+            throw t
+        }
+        return dest.absolutePath
     }
 
     private fun readPlane(buf: ByteBuffer, reuse: ByteArray): ByteArray {

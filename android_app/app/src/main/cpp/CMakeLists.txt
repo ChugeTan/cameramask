@@ -32,6 +32,7 @@ add_library(cameramask SHARED
   jni_bridge.cpp
   yuv_convert.cpp
   ${HOST_DIR}/face_detector.cpp
+  ${HOST_DIR}/face_tracker.cpp
   ${HOST_DIR}/onnx_yunet_detector.cpp
   ${HOST_DIR}/noise_io.cpp
   ${HOST_DIR}/param_access.cpp

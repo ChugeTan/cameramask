@@ -66,6 +66,7 @@ bool EffectPipeline::init(const PipelineConfig& config, std::string* error) {
     if (error) *error = "检测器初始化失败: " + detector_->lastError();
     return false;
   }
+  tracker_.reset(new FaceTracker());
 
   // 噪声纹理与核心
   if (config.noise_data && config.noise_size > 0) {
@@ -94,6 +95,7 @@ bool EffectPipeline::init(const PipelineConfig& config, std::string* error) {
 
 void EffectPipeline::reset() {
   if (effect_) effect_->reset();
+  if (tracker_) tracker_->reset();
   last_time_ = 0.0;
 }
 
@@ -108,7 +110,11 @@ FrameResult EffectPipeline::process(const uint8_t* bgr, int width, int height, i
   if (!ready_ || !bgr || width <= 0 || height <= 0 || stride < width * 3) return result;
 
   dets_.clear();
-  if (detector_) detector_->detect(bgr, width, height, stride, dets_);
+  if (tracking_ && tracker_) {
+    tracker_->update(detector_.get(), bgr, width, height, stride, dets_);
+  } else if (detector_) {
+    detector_->detect(bgr, width, height, stride, dets_);
+  }
 
   // 时间基准：使用采集时间戳；异常时回退到 1/30 s。
   double dt = 1.0 / 30.0;
@@ -238,6 +244,15 @@ bool EffectPipeline::loadPresetsFile(const std::string& path, std::string* error
 void EffectPipeline::setMaskEnabled(bool on) {
   mask_enabled_ = on;
   if (effect_) effect_->privacy().setMaskingEnabled(on);
+}
+
+void EffectPipeline::setTracking(bool on) {
+  tracking_ = on;
+  if (tracker_) tracker_->reset();
+}
+
+int EffectPipeline::detectCount() const {
+  return tracker_ ? tracker_->detectCount() : 0;
 }
 
 }  // namespace camera_mask_host

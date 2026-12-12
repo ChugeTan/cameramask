@@ -18,6 +18,7 @@
 #include "camera_mask/postfx.h"
 #include "camera_mask/render_data.h"
 #include "face_detector.h"
+#include "face_tracker.h"
 #include "onnx_yunet_detector.h"
 #include "param_access.h"
 
@@ -100,6 +101,12 @@ class EffectPipeline {
   void setMaskEnabled(bool on);
   bool maskEnabled() const { return mask_enabled_; }
 
+  // ---- 视频跟踪 ----
+  // 开启后改为关键帧检测 + 帧间光流跟踪（视频导出用）；关闭时每帧检测。
+  void setTracking(bool on);
+  bool tracking() const { return tracking_; }
+  int detectCount() const;
+
   // ---- 访问器 ----
   double time() const { return last_time_; }
   const camera_mask::NoiseTexture& noise() const { return noise_; }
@@ -118,6 +125,8 @@ class EffectPipeline {
   camera_mask::Params params_;
   camera_mask::NoiseTexture noise_;
   std::unique_ptr<YunetDetector> detector_;
+  std::unique_ptr<FaceTracker> tracker_;
+  bool tracking_ = false;
   std::unique_ptr<camera_mask::CameraMaskEffect> effect_;
   camera_mask::PostFx postfx_;
   std::vector<std::pair<std::string, camera_mask::Params>> presets_;
